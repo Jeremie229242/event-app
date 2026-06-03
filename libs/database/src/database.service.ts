@@ -18,7 +18,7 @@ export class DatabaseService implements OnModuleDestroy {
     this.pool = new Pool({ connectionString });
     this.db = drizzle(this.pool, { schema });
 
-    console.log('Database connected');
+    console.log('Database connecté');
   }
 
   async onModuleDestroy() {

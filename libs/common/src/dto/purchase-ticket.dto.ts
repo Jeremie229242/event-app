@@ -1,12 +1,12 @@
 import { IsUUID, IsInt, Min, Max, IsNotEmpty } from 'class-validator';
 
 export class PurchaseTicketDto {
-  @IsUUID('4', { message: 'Event ID must be a valid UUID' })
-  @IsNotEmpty({ message: 'Event ID is required' })
+  @IsUUID('4', { message: 'L\'identifiant de l\'événement doit être un UUID valide' })
+  @IsNotEmpty({ message: 'L\'identifiant de l\'événement est requis.' })
   eventId: string;
 
-  @IsInt({ message: 'Quantity must be an integer' })
-  @Min(1, { message: 'Quantity must be at least 1' })
-  @Max(10, { message: 'Quantity must be at most 10' })
+  @IsInt({ message: 'La quantité doit être un entier' })
+  @Min(1, { message: 'La quantité doit être au moins 1' })
+  @Max(10, { message: 'La quantité doit être au maximum 10' })
   quantity: number;
 }

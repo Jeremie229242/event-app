@@ -12,7 +12,7 @@ describe('DatabaseService', () => {
     service = module.get<DatabaseService>(DatabaseService);
   });
 
-  it('should be defined', () => {
+  it('devrait être défini', () => {
     expect(service).toBeDefined();
   });
 });

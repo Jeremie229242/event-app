@@ -38,7 +38,7 @@ export class AuthServiceService implements OnModuleInit {
       .limit(1);
 
     if (exitingUser.length > 0) {
-      throw new ConflictException('User already exists');
+      throw new ConflictException('User existe deja');
     }
 
     // Hash password
@@ -58,7 +58,7 @@ export class AuthServiceService implements OnModuleInit {
       timestamp: new Date().toISOString(),
     });
 
-    return { message: 'User registered successfully', userId: user.id };
+    return { message: 'User enregistrer avec succes', userId: user.id };
   }
 
   async login(email: string, password: string) {
@@ -69,7 +69,7 @@ export class AuthServiceService implements OnModuleInit {
       .limit(1);
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException(' Credentials Invalide');
     }
 
     const token = this.jwtService.sign({ sub: user.id, email: user.email });
@@ -103,7 +103,7 @@ export class AuthServiceService implements OnModuleInit {
       .limit(1);
 
     if (!user) {
-      throw new UnauthorizedException('User not found');
+      throw new UnauthorizedException('User non trouvé');
     }
 
     return user;

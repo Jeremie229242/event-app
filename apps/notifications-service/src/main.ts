@@ -26,8 +26,8 @@ async function bootstrap() {
 
   await app.listen(SERVICES_PORTS.NOTIFICATIONS_SERVICE);
   console.log(
-    `Notifications Service is running on port ${SERVICES_PORTS.NOTIFICATIONS_SERVICE}`,
+    `Le service de notifications est en cours d'exécution sur le port ${SERVICES_PORTS.NOTIFICATIONS_SERVICE}`,
   );
-  console.log('KAfka consumer started');
+  console.log('KAfka consumer a demarer');
 }
 bootstrap();

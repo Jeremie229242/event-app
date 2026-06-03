@@ -12,23 +12,24 @@ export class NotificationsServiceService {
     email: string;
     name: string;
   }) {
-    this.logger.log(`Sending welcome email to ${data.email}`);
+    this.logger.log(`Envoi d'un courriel de bienvenue à ${data.email}`);
 
     const html = `
-      <h1>Welcome to EventFlow, ${data.name}! 🎉</h1>
-      <p>Your account has been created successfully.</p>
-      <p>You can now:</p>
-      <ul>
-        <li>Browse and discover events</li>
-        <li>Purchase tickets</li>
-        <li>Create your own events</li>
-      </ul>
-      <p>Happy eventing!</p>
+      <h1>Bienvenue sur Event, ${data.name}! 🎉</h1>
+      <p>Votre compte a été créé avec succès.</p>
+      <p>Vous pouvez maintenant :</p>
+
+<ul>
+<li>Parcourir et découvrir des événements</li>
+<li>Acheter des billets</li>
+<li>Créer vos propres événements</li>
+</ul>
+<p>Bonnes fêtes !</p>
     `;
 
     await this.emailService.sendEmail(
       data.email,
-      'Welcome to EventFlow!',
+      'Bienvenue sur Event!',
       html,
     );
   }
@@ -42,21 +43,21 @@ export class NotificationsServiceService {
     totalPrice: number;
   }) {
     const email = data.email || 'user@example.com'; // Fallback for demo
-    this.logger.log(`Sending ticket confirmation to ${email}`);
+    this.logger.log(`Envoie de ticket de confirmation a ${email}`);
 
     const html = `
-      <h1>Ticket Confirmed! 🎟️</h1>
-      <p>Your ticket purchase was successful.</p>
+      <h1>Ticket Confirmer! 🎟️</h1>
+      <p>Votre achat de billet a été effectué avec succès..</p>
       <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
-        <p><strong>Event:</strong> ${data.eventTitle || 'Your Event'}</p>
+        <p><strong>Evennement:</strong> ${data.eventTitle || 'Votre evennement'}</p>
         <p><strong>Ticket Code:</strong> ${data.ticketCode}</p>
-        <p><strong>Quantity:</strong> ${data.quantity}</p>
+        <p><strong>Quantité:</strong> ${data.quantity}</p>
         <p><strong>Total:</strong> $${(data.totalPrice / 100).toFixed(2)}</p>
       </div>
-      <p>Show this ticket code at the event entrance.</p>
+      <p>Présentez ce code de billet à l'entrée de l'événement..</p>
     `;
 
-    await this.emailService.sendEmail(email, 'Your Ticket is Confirmed!', html);
+    await this.emailService.sendEmail(email, 'Votre billet est confirmé.!', html);
   }
 
   async sendTicketCancelledEmail(data: {
@@ -65,12 +66,14 @@ export class NotificationsServiceService {
     email?: string;
   }) {
     const email = data.email || 'user@example.com';
-    this.logger.log(`Sending cancellation notice to ${email}`);
+    this.logger.log(`Envoi d'un avis d'annulation à ${email}`);
 
     const html = `
-      <h1>Ticket Cancelled</h1>
-      <p>Your ticket has been cancelled as requested.</p>
-      <p>If you did not request this cancellation, please contact support.</p>
+     <h1>Billet annulé</h1>
+
+<p>Votre billet a été annulé comme demandé.</p>
+
+<p>Si vous n'avez pas demandé cette annulation, veuillez contacter l'assistance.</p>
     `;
 
     await this.emailService.sendEmail(email, 'Ticket Cancelled', html);
@@ -81,6 +84,6 @@ export class NotificationsServiceService {
     eventTitle?: string;
     organizerId: string;
   }) {
-    this.logger.log(`Sending event cancellation notice to ${data.organizerId}`);
+    this.logger.log(`Envoi d'un avis d'annulation à ${data.organizerId}`);
   }
 }

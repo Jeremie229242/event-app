@@ -59,7 +59,7 @@ export class EventsServiceService implements OnModuleInit {
       .limit(1);
 
     if (!event) {
-      throw new NotFoundException('Event not found');
+      throw new NotFoundException('Evennement non trouver');
     }
 
     return event;
@@ -75,7 +75,7 @@ export class EventsServiceService implements OnModuleInit {
 
     if (event.organizerId !== userId && userRole !== 'ADMIN') {
       throw new ForbiddenException(
-        'You are not authorized to update this event',
+        'Vous n\'êtes pas autorisé à mettre à jour cet événement.',
       );
     }
 
@@ -105,7 +105,7 @@ export class EventsServiceService implements OnModuleInit {
 
     if (event.organizerId !== userId && userRole !== 'ADMIN') {
       throw new ForbiddenException(
-        'You are not authorized to publish this event',
+        'Vous n\'êtes pas autorisé de publier cet événement.',
       );
     }
 
@@ -123,7 +123,7 @@ export class EventsServiceService implements OnModuleInit {
 
     if (event.organizerId !== userId && userRole !== 'ADMIN') {
       throw new ForbiddenException(
-        'You are not authorized to cancel this event',
+        'Vous n\'êtes pas autorisé à annuler cet événement.',
       );
     }
 

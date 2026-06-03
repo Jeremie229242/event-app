@@ -20,7 +20,7 @@ export class NotificationsServiceController {
   async handleUserRegistered(
     @Payload() data: { userId: string; email: string; name: string },
   ) {
-    this.logger.log(`Received user registered event: ${JSON.stringify(data)}`);
+    this.logger.log(`Événement utilisateur enregistré reçu: ${JSON.stringify(data)}`);
     await this.notificationsServiceService.sendWelcomeEmail(data);
   }
 
@@ -35,7 +35,7 @@ export class NotificationsServiceController {
       totalPrice: number;
     },
   ) {
-    this.logger.log(`Received ticket purchase event: ${JSON.stringify(data)}`);
+    this.logger.log(`Événement d'achat de billet reçu: ${JSON.stringify(data)}`);
     await this.notificationsServiceService.sendTicketPurchasedEmail(data);
   }
 
@@ -44,7 +44,7 @@ export class NotificationsServiceController {
     @Payload() data: { ticketId: string; userId: string },
   ) {
     this.logger.log(
-      `Received ticket cancellation event: ${JSON.stringify(data)}`,
+      `Événement d'annulation de billet reçu: ${JSON.stringify(data)}`,
     );
     await this.notificationsServiceService.sendTicketCancelledEmail(data);
   }

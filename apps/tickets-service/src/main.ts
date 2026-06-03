@@ -17,7 +17,7 @@ async function bootstrap() {
 
   await app.listen(SERVICES_PORTS.TICKETS_SERVICE);
   console.log(
-    `Tickets Service is running on port ${SERVICES_PORTS.TICKETS_SERVICE}`,
+    `Le service de billetterie fonctionne sur le port ${SERVICES_PORTS.TICKETS_SERVICE}`,
   );
 }
 bootstrap();

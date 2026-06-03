@@ -13,21 +13,21 @@ export class EmailService implements OnModuleInit {
       secure: false,
     });
 
-    this.logger.log('Email service initialized');
+    this.logger.log('Service de messagerie initialisé');
   }
 
   async sendEmail(to: string, subject: string, html: string): Promise<void> {
     try {
       await this.transporter.sendMail({
-        from: '"EventflowApp" <noreply@eventflowapp.com>',
+        from: '"EventApp" <noreply@eventflowapp.com>',
         to,
         subject,
         html,
       });
 
-      this.logger.log(`Email sent to ${to}`);
+      this.logger.log(`Email envoyer a ${to}`);
     } catch (error) {
-      this.logger.error(`Error sending email to ${to}: ${error}`);
+      this.logger.error(`Erreur lors de l'envoi de l'e-mail à ${to}: ${error}`);
     }
   }
 }

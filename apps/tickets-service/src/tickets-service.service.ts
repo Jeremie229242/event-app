@@ -39,11 +39,11 @@ export class TicketsServiceService implements OnModuleInit {
       .limit(1);
 
     if (!event) {
-      throw new NotFoundException('Event not found');
+      throw new NotFoundException('Événement introuvable');
     }
 
     if (event.status !== 'PUBLISHED') {
-      throw new BadRequestException('Event is not published');
+      throw new BadRequestException('L\'événement n\'est pas publié.');
     }
 
     const soldTickets = await this.dbService.db
@@ -57,7 +57,7 @@ export class TicketsServiceService implements OnModuleInit {
     const remaining = event.capacity - currentSold;
 
     if (quantity > remaining) {
-      throw new BadRequestException(`Only ${remaining} tickets remaining`);
+      throw new BadRequestException(`Seulement ${remaining} billets restants`);
     }
 
     const totalPrice = event.price * quantity;
@@ -85,7 +85,7 @@ export class TicketsServiceService implements OnModuleInit {
     });
 
     return {
-      message: 'Ticket purchased successfully',
+      message: 'Billet acheté avec succès',
       ticket: {
         id: ticket.id,
         ticketCode: ticket.ticketCode,

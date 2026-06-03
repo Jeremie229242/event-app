@@ -129,6 +129,6 @@ import {
       if (err.response) {
         throw new HttpException(err.response.data, err.response.status);
       }
-      throw new HttpException('Something went wrong', 503);
+      throw new HttpException('Quelque chose s\'est mal passé', 503);
     }
   }

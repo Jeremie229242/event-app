@@ -17,7 +17,7 @@ async function bootstrap() {
 
   await app.listen(SERVICES_PORTS.EVENTS_SERVICE);
   console.log(
-    `Events Service is running on port ${SERVICES_PORTS.EVENTS_SERVICE}`,
+    `Le service d'événements est en cours d'exécution sur le port ${SERVICES_PORTS.EVENTS_SERVICE}`,
   );
 }
 bootstrap();

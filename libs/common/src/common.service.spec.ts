@@ -12,7 +12,7 @@ describe('CommonService', () => {
     service = module.get<CommonService>(CommonService);
   });
 
-  it('should be defined', () => {
+  it('devrait être défini', () => {
     expect(service).toBeDefined();
   });
 });
